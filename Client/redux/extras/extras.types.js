@@ -1,0 +1,2 @@
+export const SET_QUICK_CART = "SET_QUICK_CART";
+export const REMOVE_QUICK_CART = "REMOVE_QUICK_CART";

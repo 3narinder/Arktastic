@@ -1,0 +1,11 @@
+# *
+  User-agent: *
+  Allow: /
+  
+  # Host
+  Host: https://www.arktastic.com
+  
+  # Sitemaps
+  Sitemap: https://www.arktastic.com/sitemap.xml  
+ 
+  

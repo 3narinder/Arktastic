@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      body {
+        font-size: 62.5% !important;
+        font-family: sans-serif;
+        line-height: 1.4;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      ul {
+        padding-left: 0;
+      }
+
+      .invoice-box {
+        border: none;
+        color: #000 !important;
+        width: 100% !important;
+        padding: 40px 25px;
+        background: #fff;
+        font-size: 13px;
+        position: relative;
+      }
+
+      .invoice-box__right {
+        text-align: right;
+        position: absolute;
+        top: 50px;
+        right: 30px;
+      }
+      .invoice-regulation{
+        margin-bottom: 10px;
+        padding: 5px;
+        font-size: 16px;
+        border: 1px solid #000;
+      }
+      .invoice-regulation span{
+        margin-right: 3px;
+      }
+      .invoice-box__flex {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .invoice-box__flex h1 {
+        font-size: 2.5rem;
+        font-weight: 300;
+        margin-bottom: 20px;
+      }
+
+      .invoice-box__container-top ul {
+        list-style: none;
+      }
+      .invoice-box__container-top {
+        position: absolute;
+        top: 100px;
+        left: 30px;
+      }
+      .invoice-box__container-top ul li {
+        font-size: 0.8rem !important;
+        color: #555;
+        font-weight: 300;
+      }
+
+      .invoice-box__container h4 {
+        font-size: 1.05rem;
+      }
+
+      .invoice-box__container h2 {
+        font-size: 1.8rem;
+        font-weight: 300;
+      }
+
+      .invoice-box__container ul {
+        list-style: none;
+      }
+
+      .text-cap {
+        text-transform: capitalize;
+      }
+      .invoice-box__container ul li {
+        font-weight: 400;
+        font-size: 1rem;
+      }
+
+      .invoice-box__table {
+        margin-top: 180px;
+      }
+      .invoice-box__total--block {
+        display: block;
+        width: 100%;
+      }
+      .invoice-box__total--block * {
+        display: inline-block;
+        font-size: 0.9rem;
+      }
+      .invoice-box__total--block h3 {
+        font-size: 1rem;
+        font-weight: 800;
+      }
+      .invoice-box__total--block div {
+        font-weight: 100;
+        color: #505050;
+      }
+      .invoice-box__table table {
+        border-collapse: collapse;
+        border-spacing: 0;
+        padding: 1rem 2rem;
+        width: 100%;
+        border: 1px solid #ddd;
+      }
+
+      .invoice-box__table table th {
+        text-align: left;
+        padding: 8px;
+        font-size: 14px;
+      }
+
+      .invoice-box__table table td {
+        text-align: left;
+        font-size: 12px;
+        color: #111;
+        padding: 8px;
+      }
+
+      .invoice-box__total {
+        margin-top: 40px;
+      }
+
+      .invoice-box--bill {
+        margin: 1rem 0;
+        font-weight: 500;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+      }
+
+      .invoice-box--bill span {
+        display: block;
+        font-weight: 100 !important;
+        color: #555;
+        font-size: 0.8rem;
+      }
+
+      .invoice {
+        margin-bottom: 50px;
+      }
+
+      .company-name {
+        font-weight: 600 !important;
+        font-size: 1.1rem !important;
+        letter-spacing: 2px;
+        line-height: 2.5;
+      }
+      .small {
+        font-size: 8px;
+      }
+      .big {
+        font-size: 12px;
+      }
+      .fl-r {
+        float: right;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="invoice-box" id="invoice">
+      <div class="invoice-box__flex">
+        <div class="invoice-box__left">
+          <h1>Arktastic</h1>
+
+          <div class="invoice-box__container-top">
+            <h4>Recipient</h4>
+            <ul>
+              <% if (singleOrder) { %>
+              <li><%= singleOrder.deliverAddress.addressUser %></li>
+              <li><%= singleOrder.deliverAddress.street %></li>
+              <li><%= singleOrder.deliverAddress.state %></li>
+              <li><%= singleOrder.deliverAddress.suburb %></li>
+              <li class="text-cap"><%= singleOrder.deliverAddress.country %></li>
+              <li><%= singleOrder.deliverAddress.zipcode %></li>
+              <% } %>
+            </ul>
+          </div>
+        </div>
+        <div class="invoice-box__right">
+          <div class="invoice-box__container-stop">
+            <h2>Invoice</h2>
+            <div class="invoice-box--bill">
+              Invoice no.
+              <span><%= invoiceID %></span>
+            </div>
+            <div class="invoice-box--bill">
+              Invoice date: <% if (singleOrder) { %>
+              <span><%= moment(singleOrder?.createdAt).format('Do MMMM, YYYY'); %></span>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="invoice-box__table">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>color</th>
+              <th>size</th>
+              <th>count</th>
+              <th>amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% singleOrder.products.map(prod =>{ %>
+
+            <tr>
+              <td>
+                <span class="big"><%= prod.product.name %></span> <br />
+                <span class="small">Type of Goods: <%= prod.product.category %></span>
+              </td>
+              <td><%= prod.color || "_" %></td>
+              <td><span class="small"><%= prod.size %></span></td>
+              <td><%= prod.quantity %></td>
+              <% if (Number(prod.discount) > 0) { %>
+              <td>$<%= (Number(prod.price - prod.discount).toFixed(2)) %></td>
+              <% } else{ %>
+              <td>$<%= prod.price %></td>
+              <% } %>
+            </tr>
+
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+      <div class="invoice-box__total">
+        <div class="invoice-box__total--flex">
+          <div class="invoice-box__total--block">
+            <% if (singleOrder?.merchant._id == "607c8f816dc3a6cdf33ffed9") { %>
+              <div class="invoice-regulation"><span>Note:</span> I declare, under my own responsibility, that the lithium batteries, covered by this invoice,
+                respect the 2009 not dangerous lata Regulation and reflect a maximum watt/hour rating of 100 W/hr.</div>
+              <% } %>
+           
+            <h3>Amount:</h3>
+            <div><%= Number(subtotal).toFixed(2) %> AUD</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

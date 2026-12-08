@@ -1,0 +1,18 @@
+module.exports = {
+  SMARTTRACK: "http://developer.smarttrack.co",
+  SMARTTRACK_API_KEY: "da0178201fa1608dcc253f9701f5500f",
+  SMARTTRACK_API_SECRET: "8b3b04fca63209199aaa9b09e45dab4c",
+  SMARTTRACK_SERVICE_CODE: "STOWEFLHT",
+  DIRECTCOURIERS: "https://www.directcouriers.com.au",
+  DIRECTCOURIERS_ACCOUNT: "9999",
+  DIRECTCOURIERS_XML_FILEPATH: "/home/prince/Downloads/job.xml",
+  // SENDLE: "https://api.sendle.com",
+  // SENDLE_SENDLE_ID: "abhi_abrol_arktastic",
+  // SENDLE_API_KEY: "4DXkZzDhDqDs88FCGgHRF2T7",
+  SENDLE: "https://sandbox.sendle.com",
+  SENDLE_SENDLE_ID: "prince_mehmi_arktast ",
+  SENDLE_API_KEY: "wq4CjjBDvfMq37SmBdRnjRgw",
+  SENDLE_PRIVATE_KEY_PATH: "/home/prince/Downloads/SENDLE_integration/sendle_private.pem",
+  HEY_WORLD: "https://api.stage.tms.heyworld.com",
+  HEY_WORLD_API_KEY: "40e7599d8267b890fa1098ed6eef0a1472c069e07013fd78950ed46f6194ed5b",
+};

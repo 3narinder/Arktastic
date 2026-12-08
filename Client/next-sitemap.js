@@ -1,0 +1,20 @@
+module.exports = {
+  siteUrl: "https://www.arktastic.com",
+  generateRobotsTxt: true,
+  // sitemapSize: 7000,
+  exclude: [
+    "/success",
+    "/redirect/zip",
+    "/completed",
+    "/cancel",
+    "/redirect/humm",
+    "/joinus",
+    "/address/edit",
+    "/address/list",
+    "/address/new",
+    "/checkout/address",
+    "/checkout/confirmation",
+    "/checkout/payment",
+    "/confirm",
+  ],
+};
