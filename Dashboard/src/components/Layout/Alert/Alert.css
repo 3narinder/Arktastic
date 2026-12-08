@@ -1,0 +1,39 @@
+.alert {
+  position: relative;
+  position: fixed;
+  width: 100vw;
+  height: 17vh;
+  top: 0;
+  left: 0;
+  z-index: 999999999999999 !important;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.alertbody {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: auto;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.alerttitle {
+  font-size: .85rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #3e3e3e;
+  position: absolute;
+  bottom: 7px;
+  max-height: 10px;
+  min-width: 100vw;
+  word-break: break-all;
+  padding: 0 2rem;
+  margin-bottom: 0px;
+  font-family: "Roboto", sans-serif;
+  text-align: center;
+}

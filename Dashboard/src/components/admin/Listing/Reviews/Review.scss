@@ -1,0 +1,14 @@
+
+.reuse {
+
+  &__heading {
+    grid-template-columns: 0.2fr repeat(6, 1fr) 0.3fr !important;
+  }
+
+  &__table {
+    &__body {
+      grid-template-columns: 0.2fr repeat(6, 1fr) 0.3fr !important;
+    }
+
+  }
+}

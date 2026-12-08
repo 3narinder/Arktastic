@@ -1,0 +1,203 @@
+/* .btn-t {
+  @apply px-7 py-1 mx-5 flex  bg-green-400 rounded-md text-white font-semibold text-sm uppercase outline-none shadow-md hover:bg-green-500;
+} */
+
+/* colors */
+/* #f6f6ff -- drawer bg */
+
+::-webkit-scrollbar {
+  width: 2px;
+  height: 4px;
+  cursor: pointer;
+}
+::-webkit-scrollbar-track {
+  @apply bg-zinc-100;
+  cursor: pointer;
+}
+::-webkit-scrollbar-thumb {
+  cursor: pointer;
+  width: 2px;
+  @apply bg-zinc-200;
+}
+
+.btn {
+  @apply whitespace-nowrap flex items-center py-3 px-6 uppercase text-xs font-medium tracking-wide rounded cursor-pointer transition-all text-center;
+}
+.btn--outline {
+  @apply inline-flex items-center px-4 py-2 border border-gray-300 rounded-sm  shadow-sm text-sm font-medium text-zinc-700 bg-white hover:bg-zinc-50 focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+.outline--blue {
+  @apply btn--outline;
+  @apply focus:ring-blue-300;
+}
+
+.outline--green {
+  @apply btn--outline;
+  @apply focus:ring-green-500;
+}
+
+.btn--primary {
+  @apply btn; /*custom*/
+  @apply text-white bg-primary hover:bg-primaryLight;
+}
+
+.btn--green {
+  @apply btn; /*custom*/
+  @apply text-white bg-teal-500 hover:bg-teal-400;
+}
+
+.btn--primary--outline {
+  @apply btn; /*custom*/
+  @apply text-black border border-green-300;
+}
+
+.btn--secondary {
+  @apply btn; /*custom*/
+  @apply bg-secondary hover:bg-secondaryLight  text-white;
+}
+.btn--danger {
+  @apply btn; /*custom*/
+  @apply bg-red-200 text-red-600 hover:bg-red-400 hover:text-zinc-100;
+}
+.btn--simple {
+  @apply btn;
+  @apply bg-white hover:text-black;
+}
+
+.btn--ternary {
+  @apply btn; /*custom*/
+  @apply bg-blue-200 text-blue-600 hover:bg-blue-500 hover:text-white;
+}
+
+/** forms **/
+select {
+  @apply w-auto h-10 pl-3 pr-6 text-base placeholder-gray-400 bg-zinc-100 text-zinc-600 border rounded-md appearance-none outline-none;
+}
+
+select:disabled {
+  pointer-events: none !important;
+  @apply bg-zinc-50 opacity-50;
+  /* background-color: rgb(226, 226, 226) !important;
+  opacity: 50%; */
+}
+
+button:disabled {
+  pointer-events: none !important;
+  color: rgb(68, 67, 67) !important;
+  background-color: rgb(233, 232, 232) !important;
+}
+.status {
+  @apply px-2 inline-flex text-xs leading-5 font-semibold rounded-full;
+}
+
+.status-red {
+  @apply status;
+  @apply bg-red-100 text-red-800;
+}
+.status-green {
+  @apply status;
+  @apply bg-green-100 text-green-800;
+}
+.status-yellow {
+  @apply status;
+  @apply bg-yellow-100 text-yellow-800;
+}
+.status-blue {
+  @apply status;
+  @apply bg-blue-100 text-blue-800;
+}
+
+.toggle-checkbox:checked {
+  @apply: right-0 border-green-400;
+  right: 0;
+  border-color: #68d391;
+}
+.toggle-checkbox:checked + .toggle-label {
+  @apply: bg-green-400;
+  background-color: #68d391;
+}
+
+.my-input {
+  @apply appearance-none text-xs block w-full text-zinc-700 border rounded py-3 px-4 mb-3 leading-tight focus:outline-none focus:border-primary;
+}
+.my-label {
+  @apply block uppercase tracking-wide text-zinc-600 text-xs font-normal mb-2;
+}
+
+.text-light {
+  @apply text-zinc-400;
+}
+.alerts {
+  position: fixed;
+  right: 20px;
+  top: 250px;
+}
+.savepanel {
+  display: none;
+  /* width: 100%; */
+  width: calc(100% - 80px);
+  background-color: white !important;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 0.25rem 3rem;
+  height: 50px;
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 45 !important;
+}
+@media (max-width: 768px) {
+  .savepanel {
+    box-shadow: 0px 5px 10px rgba(0, 0, 0, 0.1);
+    justify-content: center;
+    width: 100%;
+  }
+}
+.z-999 {
+  z-index: 999 !important;
+}
+.lister--optionsicon:hover + .lister__options {
+  display: block;
+}
+.lister__options {
+  display: none;
+  position: absolute;
+}
+
+.navtop {
+  position: relative;
+  position: fixed;
+  z-index: 40;
+  height: 50px;
+}
+body {
+  overflow-x: hidden;
+}
+
+.text-xxs {
+  font-size: 10.5px;
+}
+
+.text-xxxs {
+  font-size: 8.5px;
+}
+
+.ck.ck-content ul,
+.ck.ck-content ul li {
+  list-style-type: inherit;
+}
+
+.ck.ck-content ul {
+  /* Default user agent stylesheet, you can change it to your needs. */
+  padding-left: 20px;
+}
+
+.ck.ck-content ol,
+.ck.ck-content ol li {
+  list-style-type: decimal;
+}
+.ck.ck-content ol {
+  /* Default user agent stylesheet, you can change it to your needs. */
+  padding-left: 20px;
+}
